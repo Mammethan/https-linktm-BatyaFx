@@ -1,0 +1,295 @@
+/* Обнуляем базовые отступы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Светлый фон сайта с нежным оттенком ультрамарина */
+body {
+    background-color: #f4f7fa; /* Приятный свежий светло-синий оттенок */
+    color: #1e293b; /* Глубокий темный цвет текста */
+}
+
+/* Шапка сайта */
+.main-header {
+    background-color: #ffffff; /* Белоснежный глянец */
+    border-bottom: 1px solid #e2e8f0; /* Тонкий аккуратный разделитель */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Логотип */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #0f172a;
+}
+
+/* "team" теперь в стильном цвете электрик-блю */
+.logo span {
+    color: #2563eb; 
+}
+
+/* Ссылки в меню */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px; 
+}
+/* Кнопка «Подписаться» в навигации */
+.btn-header {
+    background-color: #2563eb; /* Технологичный синий */
+    color: #ffffff;
+    padding: 9px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.btn-header:hover {
+    background-color: #1d4ed8; /* Чуть темнее при наведении */
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Главный экран */
+.hero-section {
+    padding: 140px 0;
+    /* Мягкий радиальный свет из центра к краям экрана */
+    background: radial-gradient(circle at center, #e0f2fe 0%, #f4f7fa 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2; /* Контент всегда выше летающих свечей */
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 24px;
+    color: #0f172a;
+}
+
+/* Выделение слова Forex */
+.hero-content h1 span {
+    color: #2563eb;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 40px;
+}
+
+/* Большая кнопка действия */
+.btn-hero {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 16px 38px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+}
+
+.btn-hero:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+}
+
+/* ================= АНИМАЦИЯ СВЕЧЕЙ НА СВЕТЛОМ ФОНЕ ================= */
+.candles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0.25;
+    pointer-events: none;
+}
+
+.candle {
+    position: absolute;
+    bottom: -100px;
+    animation: floatUp linear infinite;
+}
+
+.candle::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 25%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 50%;
+    border-radius: 2px;
+}
+
+/* Бычья свеча (Рост) — Пастельно-зеленый с мягким фитилем */
+.candle.bull { 
+    background-color: rgba(34, 197, 94, 0.12); 
+}
+.candle.bull::before { 
+    background-color: rgba(34, 197, 94, 0.25); 
+}
+
+/* Медвежья свеча (Падение) — Пастельно-красный */
+.candle.bear { 
+    background-color: rgba(239, 68, 68, 0.12); 
+}
+.candle.bear::before { 
+    background-color: rgba(239, 68, 68, 0.25); 
+}
+/* Плавный полет вверх с растворением */
+@keyframes floatUp {
+    0% { 
+        transform: translateY(0); 
+        opacity: 0; 
+    }
+    15% { 
+        opacity: 1; 
+    }
+    85% { 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(-125vh); 
+        opacity: 0; 
+    }
+}
+/* Контейнер для кнопок соцсетей */
+.social-links-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Расстояние между кнопками */
+    flex-wrap: wrap; /* Чтобы на смартфонах они переносились на новую строку */
+    margin-top: 30px;
+}
+
+/* Общий стиль для каждой кнопки */
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff; /* Белый фон кнопок выделяется на серо-синем фоне */
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Размер иконок */
+.social-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Эффекты при наведении */
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+    border-color: #2563eb; /* Подсветка нашим фирменным синим */
+    color: #2563eb;
+}
+/* ================= АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ ================= */
+
+/* Это правило сработает на всех экранах шириной меньше 768px (смартфоны и вертикальные планшеты) */
+@media (max-width: 768px) {
+    
+    /* Уменьшаем отступы в шапке, чтобы она не занимала много места */
+    .container {
+        padding: 15px;
+    }
+
+    /* Скрываем текстовые ссылки меню на телефонах, чтобы они не налезали друг на друга */
+    .nav-menu .nav-link {
+        display: none; 
+    }
+    
+    /* Кнопку «Подписаться» в шапке делаем чуть компактнее */
+    .btn-header {
+        padding: 6px 14px;
+        font-size: 14px;
+    }
+
+    /* Уменьшаем вертикальные отступы главного экрана */
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    /* Делаем главный заголовок меньше, чтобы он не переносился по одной букве */
+    .hero-content h1 {
+        font-size: 28px;
+        line-height: 1.3;
+        padding: 0 10px;
+    }
+
+    /* Уменьшаем текст описания */
+    .hero-content p {
+        font-size: 15px;
+        margin-bottom: 30px;
+        padding: 0 15px;
+    }
+
+    /* Перестраиваем кнопки соцсетей */
+    .social-links-grid {
+        flex-direction: column; /* Выстраиваем кнопки в столбик, друг под другом */
+        align-items: stretch;   /* Растягиваем их по ширине */
+        gap: 12px;              /* Чуть уменьшаем расстояние между ними */
+        padding: 0 20px;        /* Добавляем боковые отступы, чтобы кнопки не липли к краям экрана */
+    }
+
+    /* Делаем кнопки на полный экран по ширине */
+    .social-btn {
+        justify-content: center; /* Центрируем иконку и текст внутри кнопки */
+        padding: 14px;
+        font-size: 15px;
+    }
+    
+    /* Немного уменьшаем размер летающих свечей, чтобы они не перекрывали текст на узком экране */
+    .candle::before {
+        width: 6px;
+    }
+}
+.avatar {
+    width: 100px;
+    border-radius: 50%;
+    top: 100px;
+}
